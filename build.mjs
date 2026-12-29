@@ -35,7 +35,7 @@ const NEEDS = [
   ['sperm', 'Known donor contract', 'You and your sperm donor', 'Whether the donor has legal rights, or financial or paternal responsibilities', 'This applies when the donor is someone you know.', '/areas-of-practice/gamete-egg-and-sperm-donation/'],
   ['embryo', 'Embryo donation contract', 'You and the embryo donors', 'Parental rights and responsibilities', 'Required in a directed donation. Some states prohibit embryo donation.', '/areas-of-practice/directed-or-anonymous-embryo-donation/'],
   ['carrier', 'Surrogacy contract', 'You and your gestational carrier', 'Insurance, escrow, privacy and parental rights', 'It must be binding before any arrangement proceeds.', '/areas-of-practice/gestational-surrogates/'],
-  ['parentage', 'Parentage order', 'A judge, if your state requires it', 'Your legal status as a parent', 'Whether you need one depends on where you live.', '/areas-of-practice/intended-parents/'],
+  ['parentage', 'Parentage order', 'A judge, if your state requires it', 'Your legal status as a parent', 'With a donor or carrier, some states require a court order to confirm parentage.', '/areas-of-practice/intended-parents/'],
 ];
 
 const peg = (n, x, h) => `<img class="peg" src="/img/live/${n}.webp" alt="" style="left:${x}%;height:${h}%">`;
@@ -118,7 +118,7 @@ page('/', {
 
 <section class="wrap map" hidden><div class="guide"><div class="picks"><h2>Which agreements might you need?</h2><p>Select what applies to you.</p>
 <fieldset><legend>I am building a family</legend>${[['one', 'On my own', ''], ['two', 'With a partner', ' checked']].map(([k, t, c]) => `<label><input type="radio" name="who" id="m-${k}" value="${k}"${c}><span>${t}</span></label>`).join('')}</fieldset>
-<fieldset><legend>With help from</legend>${[['egg', 'An egg donor', ''], ['sperm', 'A sperm donor I know', ''], ['embryo', 'An embryo donor', ''], ['carrier', 'A gestational carrier', ' checked']].map(([k, t, c]) => `<label><input type="checkbox" id="m-${k}" value="${k}"${c}><span>${t}</span></label>`).join('')}</fieldset></div>
+<fieldset><legend>With help from</legend>${[['egg', 'An egg donor', ''], ['sperm', 'A sperm donor I know', ''], ['embryo', 'An embryo donor', ''], ['carrier', 'A gestational carrier', '']].map(([k, t, c]) => `<label><input type="checkbox" id="m-${k}" value="${k}"${c}><span>${t}</span></label>`).join('')}</fieldset></div>
 <div class="sheet"><svg class="sprig" viewBox="0 0 120 120" aria-hidden="true"><path d="M112 8C84 22 50 52 22 108"/>${[[108, 10, -48], [93, 18, -4], [88, 21, -98], [74, 32, -8], [70, 36, -102], [57, 50, -14], [53, 55, -108], [43, 70, -20], [39, 77, -114], [31, 91, -26]].map(([x, y, r]) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0C7-8 19-9 28 0 19 9 7 8 0 0z"/>`).join('')}</svg>
 <h3>Your checklist</h3><p class="said" aria-live="polite"></p>
 <ol class="needs">${NEEDS.map(([k, t, w, c, n, u]) => `<li data-need="${k}"><h4><a href="${u}">${t}</a></h4><dl><dt>Who signs</dt><dd>${w}</dd><dt>What it covers</dt><dd>${c}</dd></dl><p>${n}</p></li>`).join('')}</ol>

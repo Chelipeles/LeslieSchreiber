@@ -45,7 +45,7 @@ function hang(canvas) {
   const size = () => {
     dpr = Math.min(devicePixelRatio || 1, 2); W = stage.clientWidth; H = stage.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
-    S = Math.min(W * .84, H * .92); ox = W * .47;
+    S = Math.min(W * (W > 480 ? .77 : .84), H * .92); ox = W * (W > 480 ? .59 : .47);
     draw();
   };
 
@@ -152,9 +152,9 @@ function familyMap(map) {
       if (['egg', 'sperm'].includes(e.target.value)) box('embryo').checked = false;
     }
     const picked = Object.keys(HELP).filter(k => box(k).checked), pair = box('two').checked;
-    rows.forEach(r => { const k = r.dataset.need; r.hidden = !(k === 'parentage' || picked.includes(k) || (k === 'plan' && !picked.length)); });
+    rows.forEach(r => { const k = r.dataset.need; r.hidden = !(picked.includes(k) || (k === 'parentage' && picked.length) || (k === 'plan' && !picked.length)); });
     const n = rows.filter(r => !r.hidden).length;
-    map.querySelector('.said').textContent = `${n} items to discuss, based on your answers.`;
+    map.querySelector('.said').textContent = picked.length ? `${n} items to discuss, based on your answers.` : 'Select a donor or carrier to see the agreements involved.';
     const help = picked.map(k => HELP[k]), list = help.length > 1 ? help.slice(0, -1).join(', ') + ' and ' + help.at(-1) : help[0];
     map.dataset.message = `${pair ? 'My partner and I are' : 'I am'} hoping to build a family${list ? ' with the help of ' + list : ''}. I would like to talk about what ${pair ? 'we' : 'I'} need to put in place.\n\nMy checklist:\n${rows.filter(r => !r.hidden).map(r => '- ' + r.querySelector('h4').textContent).join('\n')}`;
     map.dataset.topic = picked.includes('carrier') ? 'Gestational carriers' : picked.includes('embryo') ? 'Embryo donation' : picked.length ? 'Egg & sperm donation' : 'Intended parents';
