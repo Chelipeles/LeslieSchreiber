@@ -45,3 +45,12 @@ if (find) {
     said.textContent = words.length ? (n ? `${n} article${n === 1 ? '' : 's'}` : 'No articles match. Try a shorter word.') : '';
   });
 }
+
+// Google Analytics (same property as the previous site). Runs only on the live domain, so previews are not counted.
+if (/^(www\.)?leslieschreiber\.com$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', 'G-6KLZ29M0C6');
+  const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-6KLZ29M0C6';
+  document.head.append(s);
+}
