@@ -127,8 +127,7 @@ page('/', {
 <p class="lede">Legal services for intended parents, donors and gestational carriers in Florida, New York and Vermont.</p>
 <div class="btns"><a class="btn" href="#consultation">Schedule a consultation</a><a class="btn sand" href="/areas-of-practice/">Areas of practice</a></div></div>
 <div class="facts"><span>Over 30 years’ experience</span><span>Free 20-minute consultation</span></div></div>
-<div class="hero-r" data-art="/img/live/"><img ${set('mobile', '(max-width:720px) 100vw, 72vw')} alt="A nursery mobile of paper birds casting soft shadows on a wall" fetchpriority="high"><canvas class="mobile" aria-hidden="true"></canvas>
-<a class="meet" href="/about/"><img src="/img/leslie.jpg" alt="Leslie Schreiber"><div><span><b>Leslie Schreiber</b>Attorney at law. Florida, New York and Vermont.</span><em>About Leslie</em></div></a></div></section>
+<div class="hero-r" data-art="/img/live/"><img ${set('mobile', '(max-width:720px) 100vw, 72vw')} alt="A nursery mobile of paper birds casting soft shadows on a wall" fetchpriority="high"><canvas class="mobile" aria-hidden="true"></canvas></div></section>
 
 <section class="sec wrap about"><img src="/img/leslie.jpg" alt="Leslie Schreiber smiling, arms folded" loading="lazy"><div><h2>About Leslie Schreiber</h2>
 <p>Leslie Schreiber practices reproductive law. She prepares and reviews agreements for surrogacy and for egg, sperm and embryo donation, and handles parentage and embryo disputes.</p>
