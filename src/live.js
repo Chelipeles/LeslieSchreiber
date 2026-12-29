@@ -2,9 +2,9 @@
 (() => {
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const read = (s, k) => { try { return s.getItem(k); } catch { return null; } };
-const save = (s, k, v) => { try { s.setItem(k, v); } catch { /* private mode */ } };
-const saved = read(localStorage, 'motion');
+const read = (s, k) => { try { return window[s].getItem(k); } catch { return null; } };
+const save = (s, k, v) => { try { window[s].setItem(k, v); } catch { /* private mode */ } };
+const saved = read('localStorage', 'motion');
 let moving = saved ? saved === 'on' : !reduce.matches;
 const listeners = [];
 const setMotion = on => { moving = on; root.classList.toggle('still', !on); listeners.forEach(f => f()); };
@@ -14,7 +14,7 @@ const paintToggle = () => { toggle.textContent = moving ? 'Pause motion' : 'Play
 if (toggle) {
   toggle.hidden = false;
   listeners.push(paintToggle);
-  toggle.addEventListener('click', () => { setMotion(!moving); save(localStorage, 'motion', moving ? 'on' : 'off'); });
+  toggle.addEventListener('click', () => { setMotion(!moving); save('localStorage', 'motion', moving ? 'on' : 'off'); });
 }
 
 /* ---------- The hanging mobile ---------- */
@@ -218,7 +218,7 @@ const birth = document.querySelector('.births');
 if (birth) {
   birth.hidden = false;
   const every = 365.25 * 864e5 / Number(birth.dataset.year), num = birth.querySelector('b'), sky = birth.closest('section');
-  const began = Number(read(sessionStorage, 'arrived')) || Date.now(); save(sessionStorage, 'arrived', began);
+  const began = Number(read('sessionStorage', 'arrived')) || Date.now(); save('sessionStorage', 'arrived', began);
   let shown = -1, seen = false;
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(sky);
   const tick = () => {
