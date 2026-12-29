@@ -137,68 +137,29 @@ function hang(canvas) {
   }).catch(() => { /* keep the photograph */ });
 }
 
-/* ---------- The family map ---------- */
+/* ---------- The agreement checklist ---------- */
 const map = document.querySelector('.map');
 if (map) familyMap(map);
 
 function familyMap(map) {
   map.hidden = false;
-  const shelf = map.querySelector('.shelf'), svg = map.querySelector('.threads'), out = map.querySelector('.needs');
-  const fig = Object.fromEntries([...map.querySelectorAll('.fig')].map(f => [f.dataset.who, f]));
-  const cards = [...out.querySelectorAll('[data-need]')], picks = [...map.querySelectorAll('input')];
-  const TIES = { egg: 'Egg donation agreement', sperm: 'Known-donor contract', embryo: 'Embryo donation contract', carrier: 'Surrogacy contract' };
-  const NS = 'http://www.w3.org/2000/svg';
-  let old = [];
-
+  const rows = [...map.querySelectorAll('[data-need]')], box = k => map.querySelector('#m-' + k);
+  const HELP = { egg: 'an egg donor', sperm: 'a sperm donor I know', embryo: 'an embryo donor', carrier: 'a gestational carrier' };
   function update(e) {
-    const on = id => map.querySelector('#m-' + id).checked;
     // A donated embryo already includes both egg and sperm.
     if (e?.target.checked) {
-      if (e.target.value === 'embryo') ['egg', 'sperm'].forEach(k => { map.querySelector('#m-' + k).checked = false; });
-      if (['egg', 'sperm'].includes(e.target.value)) map.querySelector('#m-embryo').checked = false;
+      if (e.target.value === 'embryo') box('egg').checked = box('sperm').checked = false;
+      if (['egg', 'sperm'].includes(e.target.value)) box('embryo').checked = false;
     }
-    const left = ['embryo', 'egg', 'sperm'].filter(on), right = on('carrier') ? ['carrier'] : [];
-    const core = on('two') ? ['one', 'child', 'other'] : ['one', 'child'];
-    const row = [...left, ...core, ...right];
-    const w = shelf.clientWidth, h = shelf.clientHeight, tall = Math.min(h * .4, w * .24), gapIn = tall * .4;
-    // Family stands close together; helpers stand a little apart. The whole group is centred.
-    const xs = {}, inner = (core.length - 1) * gapIn, helpers = left.length + right.length, edge = Math.max(w * .1, 40);
-    const room = helpers ? Math.min(w * .19, (w - 2 * edge - inner) / helpers) : 0;
-    const start = (w - inner - room * helpers) / 2 + room * left.length;
-    left.forEach((k, i) => { xs[k] = start - room * (left.length - i); });
-    core.forEach((k, i) => { xs[k] = start + i * gapIn; });
-    right.forEach(k => { xs[k] = start + inner + room; });
-    shelf.classList.toggle('tight', helpers > 1 && room < 100);
-
-    for (const [k, f] of Object.entries(fig)) {
-      const there = row.includes(k); f.classList.toggle('here', there);
-      f.style.height = (k === 'child' ? tall * .6 : tall) + 'px';
-      if (there) f.style.left = xs[k] + 'px';
-    }
-
-    const base = h * .765, top = base - tall * .96;
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`); svg.replaceChildren();
-    const ties = [...left, ...right];
-    ties.forEach((k, i) => {
-      const a = k === 'carrier' ? xs[core.at(-1) === 'child' ? 'one' : 'other'] : xs.one, b = xs[k];
-      const lift = top - h * (.1 + .13 * (k === 'carrier' ? 0 : left.length - 1 - left.indexOf(k)));
-      const p = document.createElementNS(NS, 'path');
-      p.setAttribute('d', `M${a} ${top} C${a} ${lift} ${b} ${lift} ${b} ${top}`); p.setAttribute('pathLength', 1);
-      if (!old.includes(k)) p.classList.add('fresh');
-      svg.append(p);
-    });
-    old = ties;
-
-    cards.forEach(c => { const k = c.dataset.need; c.hidden = !(k === 'parentage' || ties.includes(k) || (k === 'plan' && !ties.length)); });
-    const names = { egg: 'an egg donor', sperm: 'a sperm donor I know', embryo: 'an embryo donor', carrier: 'a gestational carrier' };
-    const who = on('two') ? 'My partner and I are' : 'I am', help = ties.map(k => names[k]);
-    const list = help.length > 1 ? help.slice(0, -1).join(', ') + ' and ' + help.at(-1) : help[0];
-    map.dataset.message = `${who} hoping to build a family${list ? ' with the help of ' + list : ''}. I would like to talk about what we need to put in place.`.replace('what we', on('two') ? 'what we' : 'what I');
-    map.dataset.topic = ties.includes('carrier') ? 'Gestational carriers' : ties.includes('embryo') ? 'Embryo donation' : ties.length ? 'Egg & sperm donation' : 'Intended parents';
-    map.querySelector('.said').textContent = `Agreements to discuss: ${[...ties.map(k => TIES[k]), 'confirming parentage'].join(', ')}.`;
+    const picked = Object.keys(HELP).filter(k => box(k).checked), pair = box('two').checked;
+    rows.forEach(r => { const k = r.dataset.need; r.hidden = !(k === 'parentage' || picked.includes(k) || (k === 'plan' && !picked.length)); });
+    const n = rows.filter(r => !r.hidden).length;
+    map.querySelector('.said').textContent = `${n} items to discuss, based on your answers.`;
+    const help = picked.map(k => HELP[k]), list = help.length > 1 ? help.slice(0, -1).join(', ') + ' and ' + help.at(-1) : help[0];
+    map.dataset.message = `${pair ? 'My partner and I are' : 'I am'} hoping to build a family${list ? ' with the help of ' + list : ''}. I would like to talk about what ${pair ? 'we' : 'I'} need to put in place.\n\nMy checklist:\n${rows.filter(r => !r.hidden).map(r => '- ' + r.querySelector('h4').textContent).join('\n')}`;
+    map.dataset.topic = picked.includes('carrier') ? 'Gestational carriers' : picked.includes('embryo') ? 'Embryo donation' : picked.length ? 'Egg & sperm donation' : 'Intended parents';
   }
-  picks.forEach(p => p.addEventListener('change', update));
-  new ResizeObserver(() => update()).observe(shelf);
+  map.addEventListener('change', update); update();
   map.querySelector('.send').addEventListener('click', () => {
     const f = document.querySelector('form'); f.elements.message.value = map.dataset.message; f.elements.topic.value = map.dataset.topic;
     f.closest('section').scrollIntoView({ behavior: moving ? 'smooth' : 'auto' }); f.elements.name.focus({ preventScroll: true });

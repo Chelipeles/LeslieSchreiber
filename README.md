@@ -5,7 +5,7 @@ Static redesign of the Leslie Schreiber, P.A. website.
 - `docs/` is the finished site. Any static host can serve it as is.
 - `content/` holds the practice pages, blog posts and legal disclaimer, imported from the previous WordPress site.
 - `src/` holds the styles, script, fonts and images.
-- `src/live.js` runs the moving parts of the home page: the paper mobile, the family map, the birth counter and the thread. The page still works without it.
+- `src/live.js` runs the moving parts of the home page: the paper mobile, the agreement checklist, the birth counter and the thread. The page still works without it.
 - `build.mjs` holds the page templates, home page copy, phone, email and FAQ.
 
 After changing anything, rebuild `docs/` (Node 18 or later, no packages needed):

@@ -28,13 +28,14 @@ const FAQ = [
   ['We are thinking of going abroad for treatment. What should we know?', 'Each country has its own laws, and they can affect both parentage and citizenship. The U.S. State Department does not automatically grant citizenship to children in every instance when services are sought abroad.'],
 ];
 
+// key, title, who signs, what it covers, note, link
 const NEEDS = [
-  ['plan', 'A plan', 'Before treatment begins, understand your legal and financial obligations, your risks and your state’s laws.', '/areas-of-practice/intended-parents/'],
-  ['egg', 'An egg donation agreement', 'Fertility clinics require it before the medical process can begin, and each party is required to have independent legal representation.', '/areas-of-practice/gamete-egg-and-sperm-donation/'],
-  ['sperm', 'A contract with your donor', 'It sets out your intentions and clarifies whether the donor has any legal rights or financial responsibilities.', '/areas-of-practice/gamete-egg-and-sperm-donation/'],
-  ['embryo', 'An embryo donation contract', 'In a directed donation, it must be in place between donors and recipients to establish parental rights and responsibilities.', '/areas-of-practice/directed-or-anonymous-embryo-donation/'],
-  ['carrier', 'A surrogacy contract', 'It must be binding before any arrangement proceeds, and generally covers insurance, escrow, privacy and parental rights.', '/areas-of-practice/gestational-surrogates/'],
-  ['parentage', 'Confirmation of parentage', 'Depending on where you live, court proceedings may be required to confirm your parental status.', '/areas-of-practice/intended-parents/'],
+  ['plan', 'First consultation', 'Nothing to sign yet', 'Your legal and financial obligations, your risks and your state’s laws', 'Best done before treatment begins.', '/areas-of-practice/intended-parents/'],
+  ['egg', 'Egg donation agreement', 'You and your egg donor', 'The legal rights and responsibilities of each party', 'Fertility clinics require it before the medical process can begin. Each party needs a separate lawyer.', '/areas-of-practice/gamete-egg-and-sperm-donation/'],
+  ['sperm', 'Known donor contract', 'You and your sperm donor', 'Whether the donor has legal rights, or financial or paternal responsibilities', 'This applies when the donor is someone you know.', '/areas-of-practice/gamete-egg-and-sperm-donation/'],
+  ['embryo', 'Embryo donation contract', 'You and the embryo donors', 'Parental rights and responsibilities', 'Required in a directed donation. Some states prohibit embryo donation.', '/areas-of-practice/directed-or-anonymous-embryo-donation/'],
+  ['carrier', 'Surrogacy contract', 'You and your gestational carrier', 'Insurance, escrow, privacy and parental rights', 'It must be binding before any arrangement proceeds.', '/areas-of-practice/gestational-surrogates/'],
+  ['parentage', 'Parentage order', 'A judge, if your state requires it', 'Your legal status as a parent', 'Whether you need one depends on where you live.', '/areas-of-practice/intended-parents/'],
 ];
 
 const peg = (n, x, h) => `<img class="peg" src="/img/live/${n}.webp" alt="" style="left:${x}%;height:${h}%">`;
@@ -115,13 +116,13 @@ page('/', {
 <p>She follows legal and medical developments in the field, and has personal experience with infertility and assisted reproduction.</p>
 <a class="btn" href="/about/">More about Leslie</a></div></section>
 
-<section class="wrap map" hidden><div class="map-top"><div><p class="tag">Agreements</p><h2>Which agreements might you need?</h2></div><p>Choose the people involved to see the agreements that usually apply.</p></div>
-<div class="shelf"><svg class="threads" aria-hidden="true"></svg>${[['embryo', 'p-sand', 'Embryo donor'], ['egg', 'p-sand', 'Egg donor'], ['sperm', 'p-walnut', 'Sperm donor'], ['one', 'p-olive', 'You'], ['child', 'p-child', ''], ['other', 'p-pale', 'Partner'], ['carrier', 'p-dark', 'Carrier']].map(([k, i, t]) => `<div class="fig" data-who="${k}"><img src="/img/live/${i}.webp" alt=""><span>${t}</span></div>`).join('')}</div>
-<div class="picks"><fieldset><legend>I am building a family</legend>${[['one', 'On my own', ''], ['two', 'With a partner', ' checked']].map(([k, t, c]) => `<input type="radio" name="who" id="m-${k}" value="${k}"${c}><label for="m-${k}">${t}</label>`).join('')}</fieldset>
-<fieldset><legend>With help from</legend>${[['egg', 'An egg donor', ''], ['sperm', 'A sperm donor I know', ''], ['embryo', 'An embryo donor', ''], ['carrier', 'A gestational carrier', ' checked']].map(([k, t, c]) => `<input type="checkbox" id="m-${k}" value="${k}"${c}><label for="m-${k}">${t}</label>`).join('')}</fieldset></div>
-<p class="said skip" aria-live="polite"></p>
-<div class="needs">${NEEDS.map(([k, t, d, u]) => `<a data-need="${k}" href="${u}"><h3>${t}</h3><p>${d}</p></a>`).join('')}</div>
-<div class="map-end"><button class="btn send">Send this to Leslie</button><p class="note">A starting point, not legal advice. Laws vary by state.</p></div></section>
+<section class="wrap map" hidden><div class="guide"><div class="picks"><h2>Which agreements might you need?</h2><p>Select what applies to you.</p>
+<fieldset><legend>I am building a family</legend>${[['one', 'On my own', ''], ['two', 'With a partner', ' checked']].map(([k, t, c]) => `<label><input type="radio" name="who" id="m-${k}" value="${k}"${c}><span>${t}</span></label>`).join('')}</fieldset>
+<fieldset><legend>With help from</legend>${[['egg', 'An egg donor', ''], ['sperm', 'A sperm donor I know', ''], ['embryo', 'An embryo donor', ''], ['carrier', 'A gestational carrier', ' checked']].map(([k, t, c]) => `<label><input type="checkbox" id="m-${k}" value="${k}"${c}><span>${t}</span></label>`).join('')}</fieldset></div>
+<div class="sheet"><svg class="sprig" viewBox="0 0 120 120" aria-hidden="true"><path d="M112 8C84 22 50 52 22 108"/>${[[108, 10, -48], [93, 18, -4], [88, 21, -98], [74, 32, -8], [70, 36, -102], [57, 50, -14], [53, 55, -108], [43, 70, -20], [39, 77, -114], [31, 91, -26]].map(([x, y, r]) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0C7-8 19-9 28 0 19 9 7 8 0 0z"/>`).join('')}</svg>
+<h3>Your checklist</h3><p class="said" aria-live="polite"></p>
+<ol class="needs">${NEEDS.map(([k, t, w, c, n, u]) => `<li data-need="${k}"><h4><a href="${u}">${t}</a></h4><dl><dt>Who signs</dt><dd>${w}</dd><dt>What it covers</dt><dd>${c}</dd></dl><p>${n}</p></li>`).join('')}</ol>
+<div class="map-end"><button class="btn send">Send this list to Leslie</button><p class="note">General information, not legal advice. Laws vary by state.</p></div></div></div></section>
 
 <section class="dark sec"><div class="wrap"><div class="center"><h2>Areas of practice</h2></div>
 <div class="tabs" role="tablist" aria-label="Areas of practice" hidden>${AREAS.map(a => `<button role="tab" id="t-${a.key}" aria-controls="p-${a.key}">${esc(a.tab)}</button>`).join('')}</div>
