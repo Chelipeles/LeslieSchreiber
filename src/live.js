@@ -4,18 +4,10 @@ const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const read = (s, k) => { try { return window[s].getItem(k); } catch { return null; } };
 const save = (s, k, v) => { try { window[s].setItem(k, v); } catch { /* private mode */ } };
-const saved = read('localStorage', 'motion');
-let moving = saved ? saved === 'on' : !reduce.matches;
+let moving = !reduce.matches;
 const listeners = [];
 const setMotion = on => { moving = on; root.classList.toggle('still', !on); listeners.forEach(f => f()); };
-
-const toggle = document.querySelector('.motion');
-const paintToggle = () => { toggle.textContent = moving ? 'Pause motion' : 'Play motion'; };
-if (toggle) {
-  toggle.hidden = false;
-  listeners.push(paintToggle);
-  toggle.addEventListener('click', () => { setMotion(!moving); save('localStorage', 'motion', moving ? 'on' : 'off'); });
-}
+reduce.addEventListener('change', () => setMotion(!reduce.matches));
 
 /* ---------- The hanging mobile ---------- */
 const canvas = document.querySelector('.mobile');

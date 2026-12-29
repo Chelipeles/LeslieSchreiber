@@ -15,5 +15,5 @@ node build.mjs
 ```
 
 Page addresses match the previous site, so existing links and search results keep working.
-Motion stops for visitors who ask their device for reduced motion, and anyone can pause it with the button on the home page.
+Motion stops for visitors who ask their device for reduced motion.
 Fonts are Libre Caslon Condensed and Instrument Sans (SIL Open Font License, see `src/fonts/LICENSE.txt`).
