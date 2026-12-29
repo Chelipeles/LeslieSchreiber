@@ -32,3 +32,16 @@ document.querySelector('form')?.addEventListener('submit', e => {
   location.href = `mailto:${e.target.dataset.to}?subject=${encodeURIComponent('Consultation request from ' + d.get('name'))}&body=${encodeURIComponent(body)}`;
   e.target.querySelector('[role=status]').textContent = 'Your email app should now be open with the message ready to send. If nothing opened, please call or email directly.';
 });
+
+// Blog search
+const find = document.querySelector('.find input');
+if (find) {
+  find.closest('.find').hidden = false;
+  const items = [...document.querySelectorAll('[data-find]')], said = document.querySelector('.find output');
+  find.addEventListener('input', () => {
+    const words = find.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    items.forEach(i => { const hit = words.every(w => i.dataset.find.includes(w)); i.hidden = !hit; n += hit; });
+    said.textContent = words.length ? (n ? `${n} article${n === 1 ? '' : 's'}` : 'No articles match. Try a shorter word.') : '';
+  });
+}
