@@ -67,8 +67,18 @@ p{margin:0 0 1em;text-wrap:pretty}
 .area ul{margin:0 0 28px;padding:0;list-style:none}.area li{padding:9px 0;border-top:1px solid var(--sage-line);font-size:16px;line-height:1.45}
 /* steps */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
-.step{display:flex;flex-direction:column;justify-content:space-between;gap:72px;min-height:380px;padding:28px;border-radius:var(--r);background:var(--card)}
-.step>b{font:400 40px/1 var(--serif)}.step h3{margin-bottom:12px}.step p{margin:0;color:var(--soft)}
+.step{position:relative;padding:10px 10px 30px;border-radius:30px;background:var(--card)}
+.say>b{position:absolute;top:-26px;right:18px;width:52px;height:52px;border:4px solid var(--card);display:grid;place-items:center;border-radius:50%;background:#fff;font:400 27px/1 var(--serif);transition:background .5s}.step.sewn .say>b{background:var(--green)}
+.say{position:relative;padding:24px 18px 0}.step h3{margin-bottom:10px}.step p{margin:0;color:var(--soft)}
+.scene{position:relative;overflow:hidden;aspect-ratio:3/2;border-radius:var(--r);background:linear-gradient(#0000 86%,#cbd5b9 0),var(--sage)}
+.step:nth-child(2) .scene{background:#f7ded5}.step:nth-child(3) .scene{background:linear-gradient(#0000 86%,#c3cfe0 0),#dbe3ee}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.peg{position:absolute;bottom:8%;width:auto;max-width:none;transform:translateX(-50%);transform-origin:50% 100%;filter:drop-shadow(5px 3px 4px rgba(62,46,28,.25))}
+.perch{position:absolute;width:27%;left:57%;top:7%}
+.sign{stroke-dasharray:1}
+.step:hover .peg{animation:nod .8s}.step:hover .peg:nth-of-type(2){animation-delay:.12s}.step:hover .bob{animation:bob .8s}.step:hover .late{animation-delay:.25s}.step:hover .sign{animation:draw 1.3s}.step:hover .perch{animation:bob .8s}
+@keyframes nod{25%{transform:translateX(-50%) rotate(-5deg)}60%{transform:translateX(-50%) rotate(4deg)}}
+@keyframes bob{40%{transform:translateY(-6px)}}
 /* who */
 .who{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:48px;align-items:start}
 .who-l{position:sticky;top:124px}.who-l>p:not(.tag){margin-top:22px;max-width:27em;color:var(--soft)}
@@ -160,12 +170,12 @@ form .btn{width:100%}
 @media(max-width:720px){
 .hero{grid-template-columns:1fr}.hero-l{gap:36px;padding-top:36px}.hero-r{min-height:480px}.meet{left:16px;bottom:16px;width:calc(100% - 32px)}
 .about,.area,.person,.cards,.nums,.posts,.foot-g,form{grid-template-columns:minmax(0,1fr)}
-.area img,.person img{min-height:0;aspect-ratio:4/3}.step{min-height:0;gap:36px}.num{min-height:190px;gap:24px}
+.area img,.person img{min-height:0;aspect-ratio:4/3}.num{min-height:190px;gap:24px}
 .areas a,.areas a:nth-child(-n+2){grid-column:1/-1;min-height:260px}.list a{grid-template-columns:1fr;gap:4px}
 .dark,.foot{border-radius:26px}.foot{border-radius:26px 26px 0 0}.brand img{height:40px}.banner{border-radius:22px}
 .tabs{width:auto;flex-direction:column;border-radius:26px}.tabs button{width:100%}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.step *{animation:none!important}*{transition:none!important;scroll-behavior:auto!important}}
 /* ---------- live parts ---------- */
 @view-transition{navigation:auto}
 ::view-transition-group(*){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
@@ -197,10 +207,9 @@ fieldset{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}legend{
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .map-end{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}.map-end p{margin:0}
 .area{animation:rise .45s}
-.thread{display:block;width:100%;height:90px;margin:18px 0 -26px;position:relative;overflow:visible}
+.thread{display:block;width:100%;height:90px;margin:18px 0 -26px;position:relative;z-index:1;pointer-events:none;overflow:visible}
 .thread path{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}.thread circle{fill:var(--green-deep)}
 .thread+.cards{margin-top:0}
-.step>b{width:58px;height:58px;display:grid;place-items:center;border-radius:50%;margin:-6px 0 0 -8px;font-size:34px;transition:background .5s}.step.sewn>b{background:var(--green)}
 .dark{position:relative;overflow:hidden}
 .births{display:flex;align-items:center;justify-content:center;gap:22px;margin:44px auto 0;text-align:left}
 .births b{font:400 clamp(72px,9vw,132px)/1 var(--serif);font-variant-numeric:tabular-nums}
