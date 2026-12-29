@@ -48,11 +48,9 @@ p{margin:0 0 1em;text-wrap:pretty}
 .meet b{display:block;font:400 25px/1.1 var(--serif);margin-bottom:4px}
 .meet em{font-style:normal;font-weight:600;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:4px;text-decoration-thickness:2px}
 /* about */
-.about>.tag{align-self:start}
-.about{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:40px}
-.about-in{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:36px;margin-top:44px;align-items:end}
-.about-in img{border-radius:var(--r);width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 0}
-.about-in p{font-size:19px;max-width:34em}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,6vw,96px);align-items:center}
+.about img{border-radius:var(--r);width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 0}
+.about h2{margin-bottom:24px}.about p{font-size:19px;max-width:34em}.about .btn{margin-top:12px}
 /* dark */
 .dark{background:var(--sage);border-radius:36px}
 .dark .tag{justify-content:center}.center{text-align:center}.center h2{max-width:18em;margin-inline:auto}.center .tag{justify-content:center}
@@ -155,13 +153,13 @@ form .btn{width:100%}
 @media(max-width:1020px){
 .burger{display:flex}.top .btn{display:none}
 .nav{display:none;position:absolute;top:84px;left:0;right:0;flex-direction:column;gap:0;padding:8px var(--gut) 24px;background:var(--moss)}.nav.open{display:flex}.nav a{padding:14px 0;font:400 28px/1.2 var(--serif)}
-.about{gap:0}.about,.who,.cols,.res,.contact{grid-template-columns:minmax(0,1fr)}.who-l,.side{position:static}
+.who,.cols,.res,.contact{grid-template-columns:minmax(0,1fr)}.who-l,.side{position:static}
 .contact{padding:14px}.contact-l{padding:28px 14px 0}
 .posts{grid-template-columns:1fr 1fr}.foot-g{grid-template-columns:1fr 1fr}
 }
 @media(max-width:720px){
 .hero{grid-template-columns:1fr}.hero-l{gap:36px;padding-top:36px}.hero-r{min-height:480px}.meet{left:16px;bottom:16px;width:calc(100% - 32px)}
-.about-in,.area,.person,.cards,.nums,.posts,.foot-g,form{grid-template-columns:minmax(0,1fr)}
+.about,.area,.person,.cards,.nums,.posts,.foot-g,form{grid-template-columns:minmax(0,1fr)}
 .area img,.person img{min-height:0;aspect-ratio:4/3}.step{min-height:0;gap:36px}.num{min-height:190px;gap:24px}
 .areas a,.areas a:nth-child(-n+2){grid-column:1/-1;min-height:260px}.list a{grid-template-columns:1fr;gap:4px}
 .dark,.foot{border-radius:26px}.foot{border-radius:26px 26px 0 0}.brand img{height:40px}.banner{border-radius:22px}

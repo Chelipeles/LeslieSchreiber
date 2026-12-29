@@ -101,11 +101,10 @@ page('/', {
 <div class="hero-r" data-art="/img/live/"><img src="/img/mobile.jpg" alt="A nursery mobile of paper birds casting soft shadows on a wall" fetchpriority="high"><canvas class="mobile" aria-hidden="true"></canvas>
 <a class="meet" href="/about/"><img src="/img/leslie.jpg" alt="Leslie Schreiber"><div><span><b>Leslie Schreiber</b>Attorney at law. Florida, New York and Vermont.</span><em>About Leslie</em></div></a></div></section>
 
-<section class="sec wrap about"><p class="tag">Attorney</p><div><h2>About Leslie Schreiber</h2>
-<div class="about-in"><img src="/img/leslie.jpg" alt="Leslie Schreiber smiling, arms folded" loading="lazy"><div>
+<section class="sec wrap about"><img src="/img/leslie.jpg" alt="Leslie Schreiber smiling, arms folded" loading="lazy"><div><h2>About Leslie Schreiber</h2>
 <p>Leslie Schreiber practices reproductive law. She prepares and reviews agreements for surrogacy and for egg, sperm and embryo donation, and handles parentage and embryo disputes.</p>
 <p>She follows legal and medical developments in the field, and has personal experience with infertility and assisted reproduction.</p>
-<a class="btn" href="/about/">More about Leslie</a></div></div></div></section>
+<a class="btn" href="/about/">More about Leslie</a></div></section>
 
 <section class="wrap map" hidden><div class="map-top"><div><p class="tag">Agreements</p><h2>Which agreements might you need?</h2></div><p>Choose the people involved to see the agreements that usually apply.</p></div>
 <div class="shelf"><svg class="threads" aria-hidden="true"></svg>${[['embryo', 'p-sand', 'Embryo donor'], ['egg', 'p-sand', 'Egg donor'], ['sperm', 'p-walnut', 'Sperm donor'], ['one', 'p-olive', 'You'], ['child', 'p-child', ''], ['other', 'p-pale', 'Partner'], ['carrier', 'p-dark', 'Carrier']].map(([k, i, t]) => `<div class="fig" data-who="${k}"><img src="/img/live/${i}.webp" alt=""><span>${t}</span></div>`).join('')}</div>
