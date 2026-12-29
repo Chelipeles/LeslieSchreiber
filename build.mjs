@@ -135,7 +135,7 @@ ${AREAS.map(a => `<article class="area" role="tabpanel" id="p-${a.key}" aria-lab
 
 <div style="height:clamp(72px,9vw,136px)"></div>
 <section class="dark sec"><div class="wrap"><div class="center"><h2>Births and assisted reproduction</h2></div>
-<div class="births" data-year="3700000" data-bird="/img/live/coral.webp" hidden><b>0</b><p>babies born in the U.S. since you opened this page (estimate). <span>Next</span><i></i></p></div>
+<div class="births" data-year="3700000" data-bird="/img/live/stork.webp" hidden><b>0</b><p>babies born in the U.S. since you opened this page (estimate). <span>Next</span><i></i></p></div>
 <div class="nums"><div class="num"><b data-count="3.7" data-dec="1" data-suffix="M">3.7M</b><p>Babies born in the U.S. each year</p></div><div class="num"><b data-count="77256">77,256</b><p>Babies born in the U.S. in 2019 with the use of assistive technology</p></div><div class="num"><b data-count="1000000">1,000,000</b><p>Frozen embryos in the U.S.</p></div></div></div></section>
 
 <section class="sec wrap who"><div class="who-l"><h2>Common questions</h2><div class="ask"><b>Have another question?</b><p>Call to schedule a free 20-minute consultation.</p><a class="btn" href="${TEL}">${PHONE}</a></div></div>

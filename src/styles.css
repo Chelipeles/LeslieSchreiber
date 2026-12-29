@@ -215,8 +215,9 @@ fieldset{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0}legend{
 .births b{font:400 clamp(72px,9vw,132px)/1 var(--serif);font-variant-numeric:tabular-nums}
 .births p{margin:0;max-width:17em;font-size:20px;line-height:1.4}.births span{display:block;margin-top:10px;font-size:14px;color:var(--soft)}
 .births i{display:block;height:4px;margin-top:6px;border-radius:4px;background:linear-gradient(var(--green) 0 0) 0/calc(var(--next,0)*100%) 100% no-repeat var(--sage-line)}
-.flyby{position:absolute;left:0;width:84px;pointer-events:none;animation:fly 6.5s linear forwards}
-@keyframes fly{0%{transform:translate(-100px,0) rotate(-4deg)}25%{transform:translate(25vw,-50px) rotate(5deg)}50%{transform:translate(50vw,10px) rotate(-6deg)}75%{transform:translate(76vw,-46px) rotate(4deg)}100%{transform:translate(105vw,-90px) rotate(-8deg)}}
+.dark>.wrap{position:relative;z-index:1}
+.flyby{position:absolute;left:0;width:clamp(120px,14vw,190px);pointer-events:none;animation:fly 9s linear forwards}
+@keyframes fly{0%{transform:translate(-200px,30px) rotate(-3deg)}25%{transform:translate(23vw,0) rotate(2deg)}50%{transform:translate(48vw,24px) rotate(-3deg)}75%{transform:translate(74vw,-6px) rotate(2deg)}100%{transform:translate(103vw,-30px) rotate(-4deg)}}
 .find{margin-top:32px;max-width:480px}.find input{background:var(--card);border-radius:99px;padding-inline:22px}.find output{display:block;min-height:1.6em;margin-top:8px;color:var(--soft)}
 .progress{position:fixed;top:0;left:0;right:0;z-index:30;height:4px;background:var(--green);transform:scaleX(0);transform-origin:0 0}
 @supports (animation-timeline:scroll()){.progress{animation:grow linear both;animation-timeline:scroll()}@keyframes grow{to{transform:none}}}

@@ -217,7 +217,7 @@ if (birth) {
     const n = Math.floor((Date.now() - began) / every);
     if (n !== shown) {
       if (shown >= 0 && seen && moving) {
-        const i = new Image(); i.src = birth.dataset.bird; i.alt = ''; i.className = 'flyby'; i.style.top = 12 + Math.random() * 45 + '%';
+        const i = new Image(); i.src = birth.dataset.bird; i.alt = ''; i.className = 'flyby'; i.style.top = 6 + Math.random() * 24 + '%';
         i.addEventListener('animationend', () => i.remove()); sky.append(i);
       }
       shown = n; num.textContent = n.toLocaleString('en-US');
