@@ -17,3 +17,9 @@ node build.mjs
 Page addresses match the previous site, so existing links and search results keep working.
 Motion stops for visitors who ask their device for reduced motion.
 Fonts are Libre Caslon Condensed and Instrument Sans (SIL Open Font License, see `src/fonts/LICENSE.txt`).
+
+## Search (SEO)
+
+- `content/seo.txt` holds the search title, description and topic for every page. A new article needs a line here.
+- `content/old-addresses.txt` lists addresses from the old WordPress site. The build turns them into redirects in `docs/_redirects`, which Cloudflare Pages reads.
+- Each photo in `src/img` has two smaller WebP copies (`name-700.webp`, `name-1400.webp`). A new photo needs them too.
