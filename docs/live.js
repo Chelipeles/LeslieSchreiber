@@ -45,7 +45,7 @@ function hang(canvas) {
   const size = () => {
     dpr = Math.min(devicePixelRatio || 1, 2); W = stage.clientWidth; H = stage.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
-    S = Math.min(W * (W > 480 ? .77 : .84), H * .92); ox = W * (W > 480 ? .59 : .47);
+    S = Math.min(W * (W > 480 ? .77 : .84), H * (W > 480 ? .83 : .92)); ox = W * (W > 480 ? .6 : .47);
     draw();
   };
 
@@ -102,7 +102,7 @@ function hang(canvas) {
   function draw() {
     if (!art.leaf || !shade.leaf) return;
     wires.length = things.length = 0;
-    place(tree, ox, Math.max(0, H * .3 - S * .3), 0, 0); if (wires[0][1] > 0) wires.push([wires[0][0], 0, wires[0][0], wires[0][1], 0]);
+    place(tree, ox, Math.max(0, H * .3 - S * .3) + (W > 480 ? 44 : 0), 0, 0); if (wires[0][1] > 0) wires.push([wires[0][0], 0, wires[0][0], wires[0][1], 0]);
     things.sort((a, b) => a.z - b.z);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.save(); ctx.globalAlpha = .42; ctx.translate(S * .13, S * .1); paint(true); ctx.restore();
