@@ -222,7 +222,7 @@ writeFileSync(OUT + '/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<ur
 // Cloudflare Pages reads _redirects. These are addresses from the old WordPress site that have no page here.
 const old = readFileSync('content/old-addresses.txt', 'utf8').split('\n').filter(Boolean).map(u => { const top = '/' + u.split('/')[1] + '/'; return `${u} ${written.includes(top) ? top : '/'} 301`; });
 writeFileSync(OUT + '/_redirects', [...old, '/wp-content/uploads/2016/11/PATIO-Leslie-Schreiber-flyer.pdf /files/PATIO-Leslie-Schreiber-flyer.pdf 301', '/wp-content/uploads/2016/11/2016-Fall-CLE-Conference-Brochure.pdf /files/2016-Fall-CLE-Conference-Brochure.pdf 301', ...['sitemap_index', 'post-sitemap', 'page-sitemap'].map(s => `/${s}.xml /sitemap.xml 301`), '/home/ / 301', '/feed/ /blog/ 301', '/blog/page/* /blog/ 301', '/category/* /blog/ 301', '/tag/* /blog/ 301', '/author/* /about/ 301', '/portfolio-items/* / 301', '/slide-page/* / 301', '/element_category/* / 301'].join('\n') + '\n');
-// Keeps the free *.pages.dev staging addresses out of search results; the real domain is unaffected.
-writeFileSync(OUT + '/_headers', 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n');
+// Keeps the free *.pages.dev and *.workers.dev staging addresses out of search results; the real domain is unaffected.
+writeFileSync(OUT + '/_headers', 'https://:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex\n\nhttps://:worker.:account.workers.dev/*\n  X-Robots-Tag: noindex\n');
 writeFileSync(OUT + '/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`${written.length} pages`);

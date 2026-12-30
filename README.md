@@ -18,6 +18,10 @@ Page addresses match the previous site, so existing links and search results kee
 Motion stops for visitors who ask their device for reduced motion.
 Fonts are Libre Caslon Condensed and Instrument Sans (SIL Open Font License, see `src/fonts/LICENSE.txt`).
 
+## Staging
+
+`wrangler.jsonc` tells Cloudflare to serve the `docs` folder. Each push to the working branch updates the staging site.
+
 ## Search (SEO)
 
 - `content/seo.txt` holds the search title, description and topic for every page. A new article needs a line here.
